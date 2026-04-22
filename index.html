@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Moments Winnie the Pooh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: #fffaf2;
+      color: #5e3a2b;
+    }
+    
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 25px; }
+    
+    .hero {
+      background: linear-gradient(135deg, #fde7cd 0%, #ffefdb 100%);
+      border-radius: 0 0 60px 60px;
+      padding: 1rem 0 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    
+    .logo-area h1 {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 3rem;
+      color: #d48c2b;
+    }
+    
+    .slogan {
+      font-size: 1.2rem;
+      background: #fff1e0;
+      display: inline-block;
+      padding: 0.4rem 1.8rem;
+      border-radius: 50px;
+      margin-top: 10px;
+    }
+    
+    .hours-badge {
+      background-color: #ffdd99;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      display: inline-flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .motivation-card {
+      background: #fef1df;
+      border-left: 12px solid #f7b05e;
+      padding: 1.2rem;
+      margin: 2rem 0;
+      border-radius: 50px 20px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    
+    .section-title {
+      font-size: 2rem;
+      text-align: center;
+      margin: 2rem 0;
+    }
+    
+    .section-title:after { content: "🍯"; margin-left: 12px; }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+      margin: 2rem 0;
+    }
+    
+    .product-card {
+      background: white;
+      border-radius: 40px 20px;
+      padding: 1.2rem;
+      transition: 0.3s;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+      border: 1px solid #ffe1b9;
+      text-align: center;
+      cursor: pointer;
+    }
+    
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 28px rgba(0,0,0,0.1); }
+    
+    .product-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 30px 15px;
+      margin-bottom: 1rem;
+      background: #fff0e0;
+    }
+    
+    .emoji-image {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      background: linear-gradient(135deg, #fff0e0, #ffe8d4);
+      border-radius: 30px 15px;
+      margin-bottom: 1rem;
+    }
+    
+    .product-name { font-size: 1.5rem; font-weight: 700; }
+    .product-detail { font-size: 0.9rem; color: #aa7744; margin: 8px 0; }
+    .product-price { font-size: 1.6rem; font-weight: 800; color: #c97e2a; margin: 12px 0; }
+    
+    .variants-list {
+      background: #fff7ef;
+      border-radius: 28px;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    
+    .variants-list span {
+      display: inline-block;
+      background: #ffedd5;
+      padding: 4px 12px;
+      border-radius: 30px;
+      margin: 4px 5px;
+      cursor: pointer;
+    }
+    
+    .variants-list span:hover { background: #f7bc6c; color: white; }
+    
+    .btn-order {
+      background: #f7bc6c;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: bold;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+    
+    .btn-order:hover { background: #f5a442; color: white; }
+    
+    .footer-info {
+      background: #faeecd;
+      border-radius: 50px;
+      padding: 2rem;
+      margin: 3rem 0;
+      text-align: center;
+    }
+    
+    .tiny-winnie {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.5rem;
+      margin-top: 10px;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    
+    .modal-content {
+      background: #fffcf5;
+      max-width: 380px;
+      border-radius: 48px;
+      padding: 1.8rem;
+      text-align: center;
+      border-bottom: 8px solid #f7bc6c;
+    }
+    
+    .close-modal {
+      background: #e1c094;
+      border: none;
+      padding: 6px 18px;
+      border-radius: 30px;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+    
+    @media (max-width: 650px) {
+      .product-image, .emoji-image { height: 150px; }
+      .emoji-image { font-size: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="container">
+    <div class="logo-area">
+      <h1><i class="fas fa-honey-pot"></i> Sweet Moments <br> Winnie the Pooh <i class="fas fa-cake-candles"></i></h1>
+      <div class="slogan">✨ La mejor repostería de toda la ciudad ✨</div>
+      <div class="hours-badge">
+        <i class="far fa-clock"></i> Horario: 9:00 A.M a 7:00 P.M
+        <i class="fas fa-heart"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="motivation-card">
+    🍯 “Endulza tu día como un tarrito de miel. ¡Cada bocado es un abrazo de Pooh!” 🍯
+  </div>
+
+  <h2 class="section-title">Nuestros Productos</h2>
+  <div class="products-grid" id="productsContainer"></div>
+
+  <div class="footer-info">
+    <div class="hours-detail">
+      <strong>🕘 9:00 AM – 7:00 PM 🕖</strong>
+    </div>
+    <div class="tiny-winnie">
+      🍂 “Las pequeñas alegrías endulzan la vida” – Pooh 🍂
+    </div>
+  </div>
+</div>
+
+<div id="orderModal" class="modal">
+  <div class="modal-content">
+    <i class="fas fa-bell"></i>
+    <h3>¡Deliciosa elección! 🍰</h3>
+    <p id="modalProductText"></p>
+    <p>📞 Llámanos al <strong>55 1234 5678</strong></p>
+    <button class="close-modal" id="closeModalBtn">Cerrar</button>
+  </div>
+</div>
+
+<script>
+  const productsData = [
+    { name: "🍋 Pay de Limón", emoji: "🍋🥧", price: "$50", detail: "Pay cítrico, textura cremosa", variants: null },
+    { name: "🧁 Cup Cakes", image: "https://images.unsplash.com/photo-1587668178277-295251f900ce?w=400", price: "$50", detail: "Deliciosos cupcakes decorados", variants: [{name:"Vainilla",price:"$50"},{name:"Red Velvet",price:"$90"},{name:"Tres Leches",price:"$100"}] },
+    { name: "🍰 Rebanada de Pastel", image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400", price: "$50", detail: "Pastel esponjoso del día", variants: null },
+    { name: "☕ Café Frío", image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400", price: "$55", detail: "Fresco y vigorizante", variants: null },
+    { name: "🥤 Malteadas", image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400", price: "$65", detail: "Sabores irresistibles", variants: [{name:"Chocolate",price:"$65"},{name:"Oreo",price:"$65"}] }
+  ];
+  
+  function renderProducts() {
+    const container = document.getElementById('productsContainer');
+    if (!container) return;
+    container.innerHTML = '';
+    
+    productsData.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      
+      if (p.emoji) {
+        const emojiDiv = document.createElement('div');
+        emojiDiv.className = 'emoji-image';
+        emojiDiv.innerHTML = p.emoji;
+        card.appendChild(emojiDiv);
+      } else {
+        const img = document.createElement('img');
+        img.className = 'product-image';
+        img.src = p.image;
+        img.alt = p.name;
+        card.appendChild(img);
+      }
+      
+      const nameDiv = document.createElement('div');
+      nameDiv.className = 'product-name';
+      nameDiv.innerText = p.name;
+      card.appendChild(nameDiv);
+      
+      const detailDiv = document.createElement('div');
+      detailDiv.className = 'product-detail';
+      detailDiv.innerText = p.detail;
+      card.appendChild(detailDiv);
+      
+      const priceDiv = document.createElement('div');
+      priceDiv.className = 'product-price';
+      priceDiv.innerText = p.price;
+      card.appendChild(priceDiv);
+      
+      if (p.variants) {
+        const variantsDiv = document.createElement('div');
+        variantsDiv.className = 'variants-list';
+        variantsDiv.innerHTML = '<strong>🎨 Variedades:</strong><br>';
+        p.variants.forEach(v => {
+          const span = document.createElement('span');
+          span.innerHTML = `${v.name} ${v.price}`;
+          span.onclick = (e) => { e.stopPropagation(); showModal(`${p.name} - ${v.name} (${v.price})`); };
+          variantsDiv.appendChild(span);
+        });
+        card.appendChild(variantsDiv);
+      }
+      
+      const btn = document.createElement('button');
+      btn.className = 'btn-order';
+      btn.innerHTML = '🍯 Pedir ahora 🍯';
+      btn.onclick = (e) => { 
+        e.stopPropagation(); 
+        showModal(p.variants ? `${p.name} (elige tu variante)` : `${p.name} - ${p.price}`);
+      };
+      card.appendChild(btn);
+      
+      card.onclick = () => { if (!p.variants) showModal(`${p.name} - ${p.price}`); };
+      container.appendChild(card);
+    });
+  }
+  
+  function showModal(text) {
+    const modal = document.getElementById('orderModal');
+    const modalText = document.getElementById('modalProductText');
+    if (modal && modalText) {
+      modalText.innerHTML = `✨ ${text} ✨<br>📞 Pide al 55 1234 5678`;
+      modal.style.display = 'flex';
+    }
+  }
+  
+  function closeModal() {
+    document.getElementById('orderModal').style.display = 'none';
+  }
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    renderProducts();
+    document.getElementById('closeModalBtn').onclick = closeModal;
+    window.onclick = (e) => { if (e.target === document.getElementById('orderModal')) closeModal(); };
+  });
+</script>
+</body>
+</html>
